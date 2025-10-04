@@ -1,47 +1,32 @@
-import React, { useState } from 'react';
-import Header from './components/Header';
-import Dashboard from './components/Dashboard';
-import ValidationModal from './components/ValidationModal';
-import PaymentModal from './components/PaymentModal';
-import { useUserStore } from './store/userStore';
+import React from 'react'
+import { Routes, Route } from 'react-router-dom'
+import { UserProvider } from './contexts/UserContext'
+import { ToastProvider } from './contexts/ToastContext'
+import Layout from './components/Layout'
+import Dashboard from './pages/Dashboard'
+import Validation from './pages/Validation'
+import TrendScanner from './pages/TrendScanner'
+import ProductOutliner from './pages/ProductOutliner'
+import PricingAssistant from './pages/PricingAssistant'
+import Landing from './pages/Landing'
 
 function App() {
-  const [showValidationModal, setShowValidationModal] = useState(false);
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const { user } = useUserStore();
-
-  const handleValidateIdea = () => {
-    if (user.scanCredits > 0) {
-      setShowValidationModal(true);
-    } else {
-      setShowPaymentModal(true);
-    }
-  };
-
-  const handlePaymentSuccess = () => {
-    setShowPaymentModal(false);
-    setShowValidationModal(true);
-  };
-
   return (
-    <div className="min-h-screen bg-bg">
-      <Header onValidateIdea={handleValidateIdea} />
-      <main>
-        <Dashboard onValidateIdea={handleValidateIdea} />
-      </main>
-      
-      {showValidationModal && (
-        <ValidationModal onClose={() => setShowValidationModal(false)} />
-      )}
-      
-      {showPaymentModal && (
-        <PaymentModal 
-          onClose={() => setShowPaymentModal(false)}
-          onSuccess={handlePaymentSuccess}
-        />
-      )}
-    </div>
-  );
+    <UserProvider>
+      <ToastProvider>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/validation" element={<Validation />} />
+            <Route path="/trends" element={<TrendScanner />} />
+            <Route path="/outliner" element={<ProductOutliner />} />
+            <Route path="/pricing" element={<PricingAssistant />} />
+          </Routes>
+        </Layout>
+      </ToastProvider>
+    </UserProvider>
+  )
 }
 
-export default App;
+export default App
