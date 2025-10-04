@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { TrendingUp, ArrowRight, Reddit, Twitter, Search, Calendar } from 'lucide-react'
+import { TrendingUp, ArrowRight, MessageCircle, Twitter, Search, Calendar } from 'lucide-react'
 import Button from '../components/ui/Button'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/Card'
 
@@ -58,7 +58,7 @@ const TrendScanner = () => {
 
   const getSourceIcon = (source) => {
     switch (source) {
-      case 'Reddit': return Reddit
+      case 'Reddit': return MessageCircle
       case 'Twitter': return Twitter
       default: return Search
     }
